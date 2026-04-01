@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catálogo de Imágenes - Isa Helados</title>
+  <style>
+    body { font-family: sans-serif; background: #f5f5f5; padding: 20px; }
+    h1 { color: #2D4A3E; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+    .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .card img { width: 100%; height: 160px; object-fit: cover; }
+    .card p { text-align: center; padding: 8px; font-weight: bold; color: #2D4A3E; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Catálogo de imágenes — Isa Helados</h1>
+  <div class="grid" id="grid"></div>
+  <script>
+    const images = [
+      { file: 'wafelato.png',                   label: 'Wafelato' },
+      { file: 'taiyaki-simple.png',             label: 'Taiyaki Simple' },
+      { file: 'taiyaki-soft.png',               label: 'Taiyaki Soft' },
+      { file: 'taiyaki-artesanal-simple.png',   label: 'Taiyaki Artesanal Simple' },
+      { file: 'taiyaki-artesanal-doble.png',    label: 'Taiyaki Artesanal Doble' },
+      { file: 'frappuccino-dulce-leche.png',    label: 'Frappuccino Dulce de Leche' },
+      { file: 'frappuccino-caramelo.png',       label: 'Frappuccino Caramelo' },
+      { file: 'frappuccino-moka.png',           label: 'Frappuccino Moka' },
+      { file: 'frappuccino-oreo.png',           label: 'Frappuccino Oreo' },
+      { file: 'frappuccino-kitkat.png',         label: 'Frappuccino Kit-Kat' },
+      { file: 'frappuccino-nutella.png',        label: 'Frappuccino Nutella' },
+      { file: 'milk-shake.png',                 label: 'Milk Shake' },
+      { file: 'cafe-helado.png',                label: 'Café Helado' },
+      { file: 'limonada-clasica.png',           label: 'Limonada Clásica' },
+      { file: 'limonada-menta.png',             label: 'Limonada Menta' },
+      { file: 'limonada-menta-jengibre.png',    label: 'Limonada Menta Jengibre' },
+      { file: 'limonada-menta-albahaca.png',    label: 'Limonada Menta Albahaca' },
+      { file: 'limonada-frutos-rojos.png',      label: 'Limonada Frutos Rojos' },
+      { file: 'helado-simple.png',              label: 'Helado Simple' },
+      { file: 'helado-doble.png',               label: 'Helado Doble' },
+      { file: 'helado-triple.png',              label: 'Helado Triple' },
+      { file: 'soft-mini.png',                  label: 'Soft Mini' },
+      { file: 'soft-maxi.png',                  label: 'Soft Maxi' },
+      { file: 'soft-gloton.png',                label: 'Soft Glotón' },
+      { file: 'chispi-cono.png',                label: 'Chispi Cono' },
+      { file: 'choco-cono.png',                 label: 'Choco Cono' },
+      { file: 'copa-isa.png',                   label: 'Copa Isa' },
+      { file: 'banana-split.png',               label: 'Banana Split' },
+      { file: 'sundae-soft.png',                label: 'Sundae Soft' },
+      { file: 'canastillo-artesanal.png',       label: 'Canastillo Artesanal' },
+      { file: 'espresso.png',                   label: 'Espresso' },
+      { file: 'americano.png',                  label: 'Americano' },
+      { file: 'cappuccino.png',                 label: 'Cappuccino' },
+      { file: 'cappuccino-chocolate.png',       label: 'Cappuccino Chocolate' },
+      { file: 'cappuccino-caramelo.png',        label: 'Cappuccino Caramelo' },
+      { file: 'latte.png',                      label: 'Latte' },
+      { file: 'ice-latte.png',                  label: 'Ice Latte' },
+      { file: 'affogato.png',                   label: 'Affogato' },
+      { file: 'jugo-frutal.png',                label: 'Jugo Frutal' },
+      { file: 'batido-frutal.png',              label: 'Batido Frutal' },
+      { file: 'nescafe-mediano.png',            label: 'Café Nescafé Mediano' },
+      { file: 'nescafe-grande.png',             label: 'Café Nescafé Grande' },
+      { file: 'chispitas.png',                  label: 'Chispitas' },
+      { file: 'marshmallows.png',               label: 'Marshmallows' },
+      { file: 'crema-chantilly.png',            label: 'Crema Chantilly' },
+      { file: 'chubis.png',                     label: 'Chubis' },
+      { file: 'avatar-maria.png',               label: 'Avatar — María González' },
+      { file: 'avatar-carlos.png',              label: 'Avatar — Carlos Rodríguez' },
+      { file: 'avatar-ana.png',                 label: 'Avatar — Ana Martínez' },
+      { file: 'avatar-pedro.png',               label: 'Avatar — Pedro Silva' },
+    ]
+
+    const grid = document.getElementById('grid')
+    images.forEach(({ file, label }) => {
+      const card = document.createElement('div')
+      card.className = 'card'
+      card.innerHTML = `
+        <img src="/images/${file}" alt="${label}" loading="lazy"
+             onerror="this.style.background='#eee';this.alt='Sin imagen'" />
+        <p>${label}</p>
+        <p style="font-weight:normal;font-size:11px;color:#888">${file}</p>
+      `
+      grid.appendChild(card)
+    })
+  </script>
+</body>
+</html>
